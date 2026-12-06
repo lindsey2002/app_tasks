@@ -87,8 +87,8 @@ class TaskController extends Controller
                 ->where('user_id', $request->user()->id)
                 ->first();
 
-            if(!category){
-                return response()->json(['message' => 'Categorie non valide']);
+            if(!($category)){
+                return response()->json(['message' => 'Categorie non valide'], 403);
             }
         }
 
