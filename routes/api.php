@@ -16,5 +16,6 @@ Route::group(['middleware' => ['auth:sanctum']], function()
     Route::delete('/categories/bulk-delete', [CategoryController::class, 'destroyMultiple']);
     Route::apiResource('categories', CategoryController::class);
     
+    Route::get('/tasks/daily-load', [TaskController::class, 'dailyLoad']);
     Route::apiResource('/tasks', TaskController::class);
 });

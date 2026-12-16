@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Task;
+use Carbon\Carbon;
 
 class TaskController extends Controller
 {
@@ -113,6 +114,24 @@ class TaskController extends Controller
 
         return response()->json([
             'message' => 'Tache supprimee sans soucis',
+        ], 200);
+    }
+
+    public function dailyLoad(Request $request)
+    {
+        $date = $request->query('date', now()->toDateString());
+        $maxHours = (float) $request->query('max_hours', 8);
+
+        $totalHours = (float) $request->user()->tasks()
+            ->whereDate('due_date', Carbon::parse($date)->toDateString())
+            ->sum('estimated_hours');
+
+        return response()->json([
+            'date' =>Carbon::parse($date)->toDateString(),
+            'total_hours' => $totalHours,
+            'max_hours' => $maxHours,
+            'is_overload' => $totalHours > $maxHours,
+            'alert' => $totalHours > $maxHours ? 'Capacite journaliere depasse' : null,
         ], 200);
     }
 }
